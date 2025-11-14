@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ticketing System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Ticketing System</h1>
+
+  <!-- Create -->
+  <section class="card">
+    <h2>Create Ticket</h2>
+    <form id="ticket-form">
+      <label>Title
+        <input id="title" required />
+      </label>
+      <label>Description
+        <textarea id="description" required></textarea>
+      </label>
+      <label>Priority
+        <select id="priority">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </label>
+      <button type="submit">Create Ticket</button>
+    </form>
+    <p id="error" class="error"></p>
+  </section>
+
+  <!-- Filters & Sorting -->
+  <section class="card">
+    <h2>Filters & Sorting</h2>
+    <div class="controls">
+      <input id="search" placeholder="Search title or description" />
+      <select id="filter-status">
+        <option value="">All Statuses</option>
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Closed</option>
+      </select>
+      <select id="filter-priority">
+        <option value="">All Priorities</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+      <select id="sort-by">
+        <option value="created_at">Sort: Created</option>
+        <option value="priority">Sort: Priority</option>
+        <option value="title">Sort: Title</option>
+      </select>
+      <select id="sort-order">
+        <option value="desc">Desc</option>
+        <option value="asc">Asc</option>
+      </select>
+      <button id="apply">Apply</button>
+      <button id="clear">Clear</button>
+    </div>
+  </section>
+
+  <!-- List -->
+  <section class="card">
+    <h2>All Tickets</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title (click for details)</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tickets-body"></tbody>
+    </table>
+  </section>
+
+  <!-- Details Modal -->
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="modal-close" class="close" aria-label="Close">×</button>
+      <h3 id="modal-title">Ticket</h3>
+      <p><strong>ID:</strong> <span id="m-id"></span></p>
+      <p><strong>Priority:</strong> <span id="m-priority"></span></p>
+      <p><strong>Status:</strong> <span id="m-status"></span></p>
+      <p><strong>Created:</strong> <span id="m-created"></span></p>
+      <p><strong>Description:</strong></p>
+      <pre id="m-description" class="pre"></pre>
+
+      <div class="row">
+        <label>Change status:
+          <select id="m-status-select">
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Closed</option>
+          </select>
+        </label>
+        <button id="m-status-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
