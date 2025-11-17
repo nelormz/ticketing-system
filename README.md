@@ -57,11 +57,11 @@ What I learned from this project from start to current state 11-17-25:
 - Connecting a JavaScript frontend to a Python API
 - Handling GET, POST, and PUT requests
 - Managing a SQLite database
-- Organizing project files and working inside virtual environments
-- Using filters, sorting, and dynamic views on the frontend
+- Organizing project files and working inside virtual environments (.venv)
+- Using filters, sorting on the frontend
 
 Work in progress so will be adding new improvements including:
 - Add the ability to delete tickets
 - Add user authentication
 - Add a “due date” or “assigned to” field
-- Add dark mode/theme toggle
+- Add dark mode/theme
